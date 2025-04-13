@@ -1,4 +1,3 @@
-import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useMutation } from "@tanstack/react-query";
@@ -29,26 +28,15 @@ export default function KanbanBoard({
     proposal: proposalLeads || []
   });
   
-  // Estado para controlar se o componente está montado
-  const [isMounted, setIsMounted] = useState(false);
-  
-  // Inicializa o componente
-  useEffect(() => {
-    setIsMounted(true);
-    return () => setIsMounted(false);
-  }, []);
-  
   // Atualiza os dados locais quando as props forem alteradas
   useEffect(() => {
-    if (isMounted) {
-      setLocalLeads({
-        new: newLeads || [],
-        contacted: contactedLeads || [],
-        visit: visitLeads || [],
-        proposal: proposalLeads || []
-      });
-    }
-  }, [newLeads, contactedLeads, visitLeads, proposalLeads, isMounted]);
+    setLocalLeads({
+      new: newLeads || [],
+      contacted: contactedLeads || [],
+      visit: visitLeads || [],
+      proposal: proposalLeads || []
+    });
+  }, [newLeads, contactedLeads, visitLeads, proposalLeads]);
 
   // Update lead status mutation
   const updateLeadStatusMutation = useMutation({
@@ -72,43 +60,36 @@ export default function KanbanBoard({
     }
   });
 
-  const handleDragEnd = (result: any) => {
-    if (!result.destination) return;
+  // Função para mover o lead para outra coluna
+  const moveLead = (leadId: number, currentStatus: string, newStatus: string) => {
+    // Só faz algo se o status for diferente
+    if (currentStatus === newStatus) return;
     
-    const { source, destination, draggableId } = result;
+    // Encontra o lead na coluna atual
+    const currentColumn = [...localLeads[currentStatus as keyof typeof localLeads]];
+    const leadIndex = currentColumn.findIndex(lead => lead.id === leadId);
     
-    if (source.droppableId === destination.droppableId) {
-      // Reordering within the same column
-      const column = [...localLeads[source.droppableId as keyof typeof localLeads]];
-      const [removed] = column.splice(source.index, 1);
-      column.splice(destination.index, 0, removed);
-      
-      setLocalLeads({
-        ...localLeads,
-        [source.droppableId]: column
-      });
-    } else {
-      // Moving to another column
-      const sourceColumn = [...localLeads[source.droppableId as keyof typeof localLeads]];
-      const destColumn = [...localLeads[destination.droppableId as keyof typeof localLeads]];
-      const [removed] = sourceColumn.splice(source.index, 1);
-      
-      // Update the lead status
-      const updatedLead = { ...removed, status: destination.droppableId };
-      destColumn.splice(destination.index, 0, updatedLead);
-      
-      setLocalLeads({
-        ...localLeads,
-        [source.droppableId]: sourceColumn,
-        [destination.droppableId]: destColumn
-      });
-      
-      // Call API to update status
-      updateLeadStatusMutation.mutate({ 
-        id: parseInt(draggableId), 
-        status: destination.droppableId 
-      });
-    }
+    if (leadIndex === -1) return;
+    
+    // Remove o lead da coluna atual
+    const [removedLead] = currentColumn.splice(leadIndex, 1);
+    
+    // Adiciona o lead à nova coluna com o status atualizado
+    const updatedLead = { ...removedLead, status: newStatus };
+    const newColumn = [...localLeads[newStatus as keyof typeof localLeads], updatedLead];
+    
+    // Atualiza o estado local
+    setLocalLeads({
+      ...localLeads,
+      [currentStatus]: currentColumn,
+      [newStatus]: newColumn
+    });
+    
+    // Atualiza no servidor
+    updateLeadStatusMutation.mutate({
+      id: leadId,
+      status: newStatus
+    });
   };
 
   const getInterestTypeLabel = (interestType: string | null | undefined) => {
@@ -160,8 +141,19 @@ export default function KanbanBoard({
     }
   ];
 
-  // Se o componente não estiver montado, mostre apenas o esqueleto
-  if (!isMounted) {
+  // Renderizando o esqueleto enquanto os dados carregam
+  const [isLoading, setIsLoading] = useState(true);
+  
+  useEffect(() => {
+    // Simula o carregamento para dar tempo dos dados chegarem
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 500);
+    
+    return () => clearTimeout(timer);
+  }, []);
+  
+  if (isLoading) {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {[1, 2, 3, 4].map((colIndex) => (
@@ -182,94 +174,119 @@ export default function KanbanBoard({
   }
 
   return (
-    <DragDropContext onDragEnd={handleDragEnd}>
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {columns.map((column) => (
-          <Card key={column.id} className="p-4 rounded-xl shadow-sm">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold flex items-center">
-                <div className={`w-3 h-3 rounded-full ${column.color} mr-2`}></div>
-                {column.title}
-                <span className="ml-2 text-gray-500 text-sm font-normal">
-                  ({column.leads.length})
-                </span>
-              </h3>
-              <Button variant="ghost" size="sm" className="text-gray-500 hover:text-gray-700 h-8 w-8 p-0">
-                <i className="ri-add-line"></i>
-              </Button>
-            </div>
-            
-            <Droppable droppableId={column.id}>
-              {(provided) => (
-                <div
-                  ref={provided.innerRef}
-                  {...provided.droppableProps}
-                  className="space-y-3 min-h-[400px]"
-                >
-                  {column.leads.map((lead, index) => (
-                    <Draggable 
-                      key={lead.id} 
-                      draggableId={lead.id.toString()} 
-                      index={index}
-                    >
-                      {(provided) => (
-                        <div
-                          ref={provided.innerRef}
-                          {...provided.draggableProps}
-                          {...provided.dragHandleProps}
-                          className="bg-white border border-gray-200 p-3 rounded-lg shadow-sm hover:shadow-md transition cursor-move"
-                        >
-                          <div className="flex justify-between items-start">
-                            <h4 className="font-medium">{lead.name}</h4>
-                            <span className={`${
-                              lead.interestType === "purchase" 
-                                ? "bg-blue-100 text-blue-800" 
-                                : "bg-purple-100 text-purple-800"
-                            } text-xs px-2 py-1 rounded-full`}>
-                              {getInterestTypeLabel(lead.interestType)}
-                            </span>
-                          </div>
-                          <p className="text-sm text-gray-600 mt-1">{lead.message || ""}</p>
-                          <p className="text-xs text-gray-500 mt-2">
-                            Via {lead.source} - {getFormattedDate(lead.createdAt)}
-                          </p>
-                          <div className="flex justify-between items-center mt-3">
-                            <div className="flex items-center">
-                              {lead.agentId ? (
-                                <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center text-white text-xs">
-                                  A
-                                </div>
-                              ) : (
-                                <div className="h-6 w-6"></div>
-                              )}
-                            </div>
-                            <div className="flex space-x-1">
-                              {lead.phone && (
-                                <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-gray-500 hover:text-primary">
-                                  <i className="ri-phone-line"></i>
-                                </Button>
-                              )}
-                              {lead.email && (
-                                <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-gray-500 hover:text-primary">
-                                  <i className="ri-mail-line"></i>
-                                </Button>
-                              )}
-                              <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-gray-500 hover:text-primary">
-                                <i className="ri-more-2-line"></i>
-                              </Button>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </Draggable>
-                  ))}
-                  {provided.placeholder}
+    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      {columns.map((column) => (
+        <Card key={column.id} className="p-4 rounded-xl shadow-sm">
+          <div className="flex justify-between items-center mb-4">
+            <h3 className="text-lg font-semibold flex items-center">
+              <div className={`w-3 h-3 rounded-full ${column.color} mr-2`}></div>
+              {column.title}
+              <span className="ml-2 text-gray-500 text-sm font-normal">
+                ({column.leads.length})
+              </span>
+            </h3>
+            <Button variant="ghost" size="sm" className="text-gray-500 hover:text-gray-700 h-8 w-8 p-0">
+              <i className="ri-add-line"></i>
+            </Button>
+          </div>
+          
+          <div className="space-y-3 min-h-[400px]">
+            {column.leads.map((lead) => (
+              <div
+                key={lead.id}
+                className="bg-white border border-gray-200 p-3 rounded-lg shadow-sm hover:shadow-md transition"
+              >
+                <div className="flex justify-between items-start">
+                  <h4 className="font-medium">{lead.name}</h4>
+                  <span className={`${
+                    lead.interestType === "purchase" 
+                      ? "bg-blue-100 text-blue-800" 
+                      : "bg-purple-100 text-purple-800"
+                  } text-xs px-2 py-1 rounded-full`}>
+                    {getInterestTypeLabel(lead.interestType)}
+                  </span>
                 </div>
-              )}
-            </Droppable>
-          </Card>
-        ))}
-      </div>
-    </DragDropContext>
+                <p className="text-sm text-gray-600 mt-1">{lead.message || ""}</p>
+                <p className="text-xs text-gray-500 mt-2">
+                  Via {lead.source} - {getFormattedDate(lead.createdAt)}
+                </p>
+                
+                <div className="flex justify-between items-center mt-3">
+                  <div className="flex items-center">
+                    {lead.agentId ? (
+                      <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center text-white text-xs">
+                        A
+                      </div>
+                    ) : (
+                      <div className="h-6 w-6"></div>
+                    )}
+                  </div>
+                  
+                  {/* Botões para mover o lead para outras colunas */}
+                  <div className="flex items-center space-x-1">
+                    {lead.status !== "new" && (
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="text-xs px-2 py-1 h-7" 
+                        onClick={() => moveLead(lead.id, lead.status, "new")}
+                      >
+                        Novo
+                      </Button>
+                    )}
+                    {lead.status !== "contacted" && (
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="text-xs px-2 py-1 h-7" 
+                        onClick={() => moveLead(lead.id, lead.status, "contacted")}
+                      >
+                        Contato
+                      </Button>
+                    )}
+                    {lead.status !== "visit" && (
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="text-xs px-2 py-1 h-7" 
+                        onClick={() => moveLead(lead.id, lead.status, "visit")}
+                      >
+                        Visita
+                      </Button>
+                    )}
+                    {lead.status !== "proposal" && (
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="text-xs px-2 py-1 h-7" 
+                        onClick={() => moveLead(lead.id, lead.status, "proposal")}
+                      >
+                        Proposta
+                      </Button>
+                    )}
+                  </div>
+                </div>
+                
+                <div className="flex justify-end space-x-1 mt-2">
+                  {lead.phone && (
+                    <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-gray-500 hover:text-primary">
+                      <i className="ri-phone-line"></i>
+                    </Button>
+                  )}
+                  {lead.email && (
+                    <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-gray-500 hover:text-primary">
+                      <i className="ri-mail-line"></i>
+                    </Button>
+                  )}
+                  <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-gray-500 hover:text-primary">
+                    <i className="ri-more-2-line"></i>
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      ))}
+    </div>
   );
 }
