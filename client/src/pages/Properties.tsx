@@ -15,7 +15,6 @@ import { z } from "zod";
 import { insertPropertySchema, type Property } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { MultipleImageUpload } from "@/components/ui/multiple-image-upload";
-import { FeaturedCheckbox } from "@/components/ui/featured-checkbox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   AlertDialog,
@@ -79,6 +78,35 @@ const getFeaturedImage = (property: Property): string | undefined => {
   
   return undefined;
 };
+
+// Componente de destaque personalizado
+function FeaturedCheckbox({ field }) {
+  return (
+    <FormItem className="pt-6">
+      <div className={`border rounded-lg p-4 ${field.value ? 'bg-indigo-50 border-indigo-200' : 'border-gray-200'} transition-colors duration-200`}>
+        <div className="flex items-center">
+          <FormControl>
+            <input
+              type="checkbox"
+              checked={field.value}
+              onChange={field.onChange}
+              className="h-5 w-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+            />
+          </FormControl>
+          <div className="ml-3">
+            <FormLabel className="text-base font-medium flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-1.5 text-indigo-500"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              Destacar na página inicial
+            </FormLabel>
+            <div className="text-sm text-gray-500 mt-1">
+              Este imóvel será exibido em destaque na página inicial do site e terá maior visibilidade.
+            </div>
+          </div>
+        </div>
+      </div>
+    </FormItem>
+  );
+}
 
 export default function Properties() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
@@ -447,29 +475,37 @@ export default function Properties() {
                         </FormItem>
                       )}
                     />
+                    
+                    <FormField
+                      control={form.control}
+                      name="isFeatured"
+                      render={({ field }) => (
+                        <FeaturedCheckbox field={field} />
+                      )}
+                    />
                   </TabsContent>
                   
                   <TabsContent value="details" className="space-y-4">
-                    <div className="grid grid-cols-3 gap-4">
-                      <FormField
-                        control={form.control}
-                        name="area"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Área (m²)</FormLabel>
-                            <FormControl>
-                              <Input 
-                                type="number" 
-                                placeholder="120"
-                                {...field}
-                                onChange={(e) => field.onChange(Number(e.target.value))}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      
+                    <FormField
+                      control={form.control}
+                      name="area"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Área (m²)</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              placeholder="80"
+                              {...field}
+                              onChange={(e) => field.onChange(Number(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <div className="grid grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="bedrooms"
@@ -479,7 +515,7 @@ export default function Properties() {
                             <FormControl>
                               <Input 
                                 type="number" 
-                                placeholder="3"
+                                placeholder="2"
                                 {...field}
                                 onChange={(e) => field.onChange(Number(e.target.value))}
                               />
@@ -507,25 +543,7 @@ export default function Properties() {
                           </FormItem>
                         )}
                       />
-                      <FormField
-                        control={form.control}
-                        name="parkingSpots"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Vagas de Garagem</FormLabel>
-                            <FormControl>
-                              <Input 
-                                type="number" 
-                                placeholder="1"
-                                {...field}
-                                value={field.value || 0}
-                                onChange={(e) => field.onChange(Number(e.target.value))}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
+
                       <FormField
                         control={form.control}
                         name="suites"
@@ -537,7 +555,6 @@ export default function Properties() {
                                 type="number" 
                                 placeholder="1"
                                 {...field}
-                                value={field.value || 0}
                                 onChange={(e) => field.onChange(Number(e.target.value))}
                               />
                             </FormControl>
@@ -545,23 +562,22 @@ export default function Properties() {
                           </FormItem>
                         )}
                       />
-                      
+
                       <FormField
                         control={form.control}
-                        name="isFeatured"
+                        name="parkingSpots"
                         render={({ field }) => (
-                          <FormItem className="flex flex-row items-start space-x-3 space-y-0 pt-6">
+                          <FormItem>
+                            <FormLabel>Vagas de Garagem</FormLabel>
                             <FormControl>
-                              <input
-                                type="checkbox"
-                                checked={field.value}
-                                onChange={field.onChange}
-                                className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                              <Input 
+                                type="number" 
+                                placeholder="1"
+                                {...field}
+                                onChange={(e) => field.onChange(Number(e.target.value))}
                               />
                             </FormControl>
-                            <div className="space-y-1 leading-none">
-                              <FormLabel>Destacar na página inicial</FormLabel>
-                            </div>
+                            <FormMessage />
                           </FormItem>
                         )}
                       />
@@ -569,21 +585,21 @@ export default function Properties() {
                   </TabsContent>
                   
                   <TabsContent value="location" className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="address"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Endereço</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Rua das Flores, 123" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
                     <div className="grid grid-cols-3 gap-4">
-                      <FormField
-                        control={form.control}
-                        name="address"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Endereço</FormLabel>
-                            <FormControl>
-                              <Input placeholder="Rua, número" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      
                       <FormField
                         control={form.control}
                         name="neighborhood"
@@ -591,7 +607,7 @@ export default function Properties() {
                           <FormItem>
                             <FormLabel>Bairro</FormLabel>
                             <FormControl>
-                              <Input placeholder="Jardim América" {...field} />
+                              <Input placeholder="Centro" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -631,15 +647,13 @@ export default function Properties() {
                       control={form.control}
                       name="images"
                       render={({ field }) => (
-                        <FormItem className="w-full">
-                          <FormLabel className="mb-2 text-gray-700">Galeria de Imagens</FormLabel>
+                        <FormItem>
+                          <FormLabel>Imagens</FormLabel>
                           <FormControl>
-                            <MultipleImageUpload 
-                              onChange={field.onChange}
+                            <MultipleImageUpload
                               value={field.value}
-                              disabled={addPropertyMutation.isPending}
-                              label="Adicione imagens do imóvel"
-                              maxImages={8}
+                              onChange={field.onChange}
+                              maxFiles={10}
                             />
                           </FormControl>
                           <FormMessage />
@@ -648,35 +662,30 @@ export default function Properties() {
                     />
                   </TabsContent>
                 </Tabs>
+                
+                <div className="flex justify-end mt-6 pt-4 border-t border-gray-100">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    onClick={() => setIsAddDialogOpen(false)}
+                    className="mr-2"
+                  >
+                    Cancelar
+                  </Button>
+                  <Button 
+                    type="submit" 
+                    className="bg-indigo-600 hover:bg-indigo-700"
+                    disabled={addPropertyMutation.isPending}
+                  >
+                    {addPropertyMutation.isPending ? 'Adicionando...' : 'Adicionar Imóvel'}
+                  </Button>
+                </div>
               </form>
             </Form>
           </div>
-          <div className="flex justify-end space-x-3 border-t border-gray-100 p-4 sticky bottom-0 bg-white z-10">
-            <Button 
-              variant="outline" 
-              type="button" 
-              onClick={() => setIsAddDialogOpen(false)}
-              className="rounded-full px-5"
-            >
-              Cancelar
-            </Button>
-            <Button 
-              type="button" 
-              onClick={form.handleSubmit(onSubmit)}
-              disabled={addPropertyMutation.isPending}
-              className="bg-indigo-600 hover:bg-indigo-700 rounded-full px-5"
-            >
-              {addPropertyMutation.isPending ? (
-                <>
-                  <div className="animate-spin mr-2 h-4 w-4 border-2 border-b-transparent border-white rounded-full"></div>
-                  Salvando...
-                </>
-              ) : "Salvar Imóvel"}
-            </Button>
-          </div>
         </DialogContent>
       </Dialog>
-      
+
       {/* Edit Property Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent className="sm:max-w-[600px] p-0 max-h-[90vh] overflow-hidden">
@@ -739,6 +748,7 @@ export default function Properties() {
                             <Select 
                               onValueChange={field.onChange} 
                               defaultValue={field.value}
+                              value={field.value}
                             >
                               <FormControl>
                                 <SelectTrigger>
@@ -766,6 +776,7 @@ export default function Properties() {
                             <Select 
                               onValueChange={field.onChange} 
                               defaultValue={field.value}
+                              value={field.value}
                             >
                               <FormControl>
                                 <SelectTrigger>
@@ -810,10 +821,11 @@ export default function Properties() {
                           <FormLabel className="font-medium">Status do Imóvel</FormLabel>
                           <Select 
                             onValueChange={field.onChange} 
-                            value={field.value} defaultValue={field.value}
+                            value={field.value} 
+                            defaultValue={field.value}
                           >
                             <FormControl>
-                              <SelectTrigger>
+                              <SelectTrigger className="bg-white border border-gray-300 shadow-sm">
                                 <SelectValue placeholder="Selecione o status" />
                               </SelectTrigger>
                             </FormControl>
@@ -827,29 +839,37 @@ export default function Properties() {
                         </FormItem>
                       )}
                     />
+                    
+                    <FormField
+                      control={form.control}
+                      name="isFeatured"
+                      render={({ field }) => (
+                        <FeaturedCheckbox field={field} />
+                      )}
+                    />
                   </TabsContent>
                   
                   <TabsContent value="details" className="space-y-4">
-                    <div className="grid grid-cols-3 gap-4">
-                      <FormField
-                        control={form.control}
-                        name="area"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Área (m²)</FormLabel>
-                            <FormControl>
-                              <Input 
-                                type="number" 
-                                placeholder="120"
-                                {...field}
-                                onChange={(e) => field.onChange(Number(e.target.value))}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      
+                    <FormField
+                      control={form.control}
+                      name="area"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Área (m²)</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              placeholder="80"
+                              {...field}
+                              onChange={(e) => field.onChange(Number(e.target.value))}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <div className="grid grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="bedrooms"
@@ -859,46 +879,8 @@ export default function Properties() {
                             <FormControl>
                               <Input 
                                 type="number" 
-                                placeholder="3"
+                                placeholder="2"
                                 {...field}
-                                onChange={(e) => field.onChange(Number(e.target.value))}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="parkingSpots"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Vagas de Garagem</FormLabel>
-                            <FormControl>
-                              <Input 
-                                type="number" 
-                                placeholder="1"
-                                {...field}
-                                value={field.value || 0}
-                                onChange={(e) => field.onChange(Number(e.target.value))}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="suites"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Suítes</FormLabel>
-                            <FormControl>
-                              <Input 
-                                type="number" 
-                                placeholder="1"
-                                {...field}
-                                value={field.value || 0}
                                 onChange={(e) => field.onChange(Number(e.target.value))}
                               />
                             </FormControl>
@@ -925,23 +907,41 @@ export default function Properties() {
                           </FormItem>
                         )}
                       />
-                      
+
                       <FormField
                         control={form.control}
-                        name="isFeatured"
+                        name="suites"
                         render={({ field }) => (
-                          <FormItem className="flex flex-row items-start space-x-3 space-y-0 pt-6">
+                          <FormItem>
+                            <FormLabel>Suítes</FormLabel>
                             <FormControl>
-                              <input
-                                type="checkbox"
-                                checked={field.value}
-                                onChange={field.onChange}
-                                className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                              <Input 
+                                type="number" 
+                                placeholder="1"
+                                {...field}
+                                onChange={(e) => field.onChange(Number(e.target.value))}
                               />
                             </FormControl>
-                            <div className="space-y-1 leading-none">
-                              <FormLabel>Destacar na página inicial</FormLabel>
-                            </div>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="parkingSpots"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Vagas de Garagem</FormLabel>
+                            <FormControl>
+                              <Input 
+                                type="number" 
+                                placeholder="1"
+                                {...field}
+                                onChange={(e) => field.onChange(Number(e.target.value))}
+                              />
+                            </FormControl>
+                            <FormMessage />
                           </FormItem>
                         )}
                       />
@@ -949,21 +949,21 @@ export default function Properties() {
                   </TabsContent>
                   
                   <TabsContent value="location" className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="address"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Endereço</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Rua das Flores, 123" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
                     <div className="grid grid-cols-3 gap-4">
-                      <FormField
-                        control={form.control}
-                        name="address"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Endereço</FormLabel>
-                            <FormControl>
-                              <Input placeholder="Rua, número" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      
                       <FormField
                         control={form.control}
                         name="neighborhood"
@@ -971,7 +971,7 @@ export default function Properties() {
                           <FormItem>
                             <FormLabel>Bairro</FormLabel>
                             <FormControl>
-                              <Input placeholder="Jardim América" {...field} />
+                              <Input placeholder="Centro" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1011,15 +1011,13 @@ export default function Properties() {
                       control={form.control}
                       name="images"
                       render={({ field }) => (
-                        <FormItem className="w-full">
-                          <FormLabel className="mb-2 text-gray-700">Galeria de Imagens</FormLabel>
+                        <FormItem>
+                          <FormLabel>Imagens</FormLabel>
                           <FormControl>
-                            <MultipleImageUpload 
-                              onChange={field.onChange}
+                            <MultipleImageUpload
                               value={field.value}
-                              disabled={updatePropertyMutation.isPending}
-                              label="Adicione imagens do imóvel"
-                              maxImages={8}
+                              onChange={field.onChange}
+                              maxFiles={10}
                             />
                           </FormControl>
                           <FormMessage />
@@ -1028,42 +1026,38 @@ export default function Properties() {
                     />
                   </TabsContent>
                 </Tabs>
+                
+                <div className="flex justify-end mt-6 pt-4 border-t border-gray-100">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    onClick={() => setIsEditDialogOpen(false)}
+                    className="mr-2"
+                  >
+                    Cancelar
+                  </Button>
+                  <Button 
+                    type="submit" 
+                    className="bg-indigo-600 hover:bg-indigo-700"
+                    disabled={updatePropertyMutation.isPending}
+                  >
+                    {updatePropertyMutation.isPending ? 'Salvando...' : 'Salvar Alterações'}
+                  </Button>
+                </div>
               </form>
             </Form>
           </div>
-          <div className="flex justify-end space-x-3 border-t border-gray-100 p-4 sticky bottom-0 bg-white z-10">
-            <Button 
-              variant="outline" 
-              type="button" 
-              onClick={() => setIsEditDialogOpen(false)}
-              className="rounded-full px-5"
-            >
-              Cancelar
-            </Button>
-            <Button 
-              type="button" 
-              onClick={form.handleSubmit(onSubmit)}
-              disabled={updatePropertyMutation.isPending}
-              className="bg-indigo-600 hover:bg-indigo-700 rounded-full px-5"
-            >
-              {updatePropertyMutation.isPending ? (
-                <>
-                  <div className="animate-spin mr-2 h-4 w-4 border-2 border-b-transparent border-white rounded-full"></div>
-                  Salvando...
-                </>
-              ) : "Atualizar Imóvel"}
-            </Button>
-          </div>
         </DialogContent>
       </Dialog>
-      
-      {/* Delete Alert Dialog */}
+
+      {/* Delete Confirmation Alert */}
       <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Confirmar exclusão</AlertDialogTitle>
+            <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
             <AlertDialogDescription>
-              Tem certeza que deseja excluir o imóvel <strong>{selectedProperty?.title}</strong>? Esta ação não pode ser desfeita.
+              Esta ação não pode ser desfeita. Isso excluirá permanentemente este imóvel
+              e removerá seus dados do servidor.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -1072,36 +1066,23 @@ export default function Properties() {
               onClick={handleDeleteConfirm}
               className="bg-red-600 hover:bg-red-700"
             >
-              {deletePropertyMutation.isPending ? (
-                <>
-                  <div className="animate-spin mr-2 h-4 w-4 border-2 border-b-transparent border-white rounded-full"></div>
-                  Excluindo...
-                </>
-              ) : "Sim, excluir"}
+              {deletePropertyMutation.isPending ? 'Excluindo...' : 'Excluir'}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-medium text-gray-800">Imóveis</h1>
+        <Button 
+          onClick={handleAddClick}
+          className="bg-indigo-600 hover:bg-indigo-700 rounded-full"
+        >
+          Adicionar Imóvel
+        </Button>
+      </div>
       
-      <div className="mt-4">
-        <div className="flex items-center justify-between mb-6">
-          <Button 
-            onClick={handleAddClick}
-            className="bg-indigo-600 hover:bg-indigo-700 rounded-full px-5">
-            <i className="ri-add-line mr-1"></i> Adicionar Imóvel
-          </Button>
-          <div className="flex space-x-4 items-center">
-            <div className="relative">
-              <i className="ri-search-line absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-              <input 
-                type="text" 
-                placeholder="Buscar imóvel"
-                className="pl-9 pr-4 py-2 rounded-full border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200"
-              />
-            </div>
-          </div>
-        </div>
-        
+      <div className="bg-white rounded-lg shadow-sm border border-gray-100">
         {isLoading ? (
           <div className="flex justify-center p-8">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
