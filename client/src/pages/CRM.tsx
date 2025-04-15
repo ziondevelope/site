@@ -519,67 +519,61 @@ export default function CRM() {
               {/* Indicadores de progresso */}
               <div className="relative mb-6">
                 {stages && stages.length > 0 ? (
-                  <div className={`grid gap-0 ${
-                    // Se o lead não tem funil, mas temos funis disponíveis, considerar o padrão
-                    (lead.funnelId ? 
-                      stages.filter(s => s.funnelId === lead.funnelId).length : 
-                      stages.filter(s => s.funnelId === (funnels?.find(f => f.isDefault)?.id || funnels?.[0]?.id)).length
-                    ) === 1 ? 'grid-cols-1' :
-                    (lead.funnelId ? 
-                      stages.filter(s => s.funnelId === lead.funnelId).length : 
-                      stages.filter(s => s.funnelId === (funnels?.find(f => f.isDefault)?.id || funnels?.[0]?.id)).length
-                    ) === 2 ? 'grid-cols-2' :
-                    (lead.funnelId ? 
-                      stages.filter(s => s.funnelId === lead.funnelId).length : 
-                      stages.filter(s => s.funnelId === (funnels?.find(f => f.isDefault)?.id || funnels?.[0]?.id)).length
-                    ) === 3 ? 'grid-cols-3' :
-                    (lead.funnelId ? 
-                      stages.filter(s => s.funnelId === lead.funnelId).length : 
-                      stages.filter(s => s.funnelId === (funnels?.find(f => f.isDefault)?.id || funnels?.[0]?.id)).length
-                    ) === 4 ? 'grid-cols-4' :
-                    'grid-cols-5'
-                  }`}>
-                    {(lead.funnelId ? 
-                      stages.filter(stage => stage.funnelId === lead.funnelId) :
-                      stages.filter(stage => stage.funnelId === (funnels?.find(f => f.isDefault)?.id || funnels?.[0]?.id))
-                    )
-                      .sort((a, b) => a.position - b.position)
-                      .map((stage, index, filteredStages) => (
-                        <div 
-                          key={stage.id}
-                          className={`flex justify-center items-center py-2 cursor-pointer hover:opacity-90
-                            ${index === 0 ? 'rounded-l' : ''}
-                            ${index === filteredStages.length - 1 ? 'rounded-r' : ''}
-                            ${lead.stageId === stage.id ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-500'}`}
-                          onClick={() => {
-                            // Atualizar o estágio do lead ao clicar
-                            apiRequest(`/api/leads/${lead.id}/stage`, {
-                              method: "PATCH",
-                              body: JSON.stringify({ stageId: stage.id }),
-                            })
-                              .then(() => {
-                                // Atualizar a lista de leads
-                                queryClient.invalidateQueries({ queryKey: ['/api/leads'] });
-                                toast({
-                                  title: "Estágio atualizado",
-                                  description: "O estágio do lead foi atualizado com sucesso.",
-                                });
+                  (() => {
+                    // Determinamos o funil atual
+                    const currentFunnelId = lead.funnelId || (funnels?.find(f => f.isDefault)?.id || funnels?.[0]?.id);
+                    
+                    // Filtramos e ordenamos os estágios deste funil
+                    const filteredStages = stages.filter(stage => stage.funnelId === currentFunnelId) || [];
+                    const sortedStages = [...filteredStages].sort((a, b) => a.position - b.position);
+                    
+                    // Determinamos o número de colunas com base na quantidade de estágios
+                    const gridCols = 
+                      sortedStages.length === 1 ? 'grid-cols-1' :
+                      sortedStages.length === 2 ? 'grid-cols-2' :
+                      sortedStages.length === 3 ? 'grid-cols-3' :
+                      sortedStages.length === 4 ? 'grid-cols-4' :
+                      'grid-cols-5';
+                    
+                    return (
+                      <div className={`grid gap-0 ${gridCols}`}>
+                        {sortedStages.map((stage, index) => (
+                          <div 
+                            key={stage.id}
+                            className={`flex justify-center items-center py-2 cursor-pointer hover:opacity-90
+                              ${index === 0 ? 'rounded-l' : ''}
+                              ${index === filteredStages.length - 1 ? 'rounded-r' : ''}
+                              ${lead.stageId === stage.id ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-500'}`}
+                            onClick={() => {
+                              // Atualizar o estágio do lead ao clicar
+                              apiRequest(`/api/leads/${lead.id}/stage`, {
+                                method: "PATCH",
+                                body: JSON.stringify({ stageId: stage.id }),
                               })
-                              .catch((error) => {
-                                console.error("Erro ao atualizar estágio:", error);
-                                toast({
-                                  title: "Erro ao atualizar estágio",
-                                  description: "Não foi possível atualizar o estágio. Tente novamente.",
-                                  variant: "destructive",
+                                .then(() => {
+                                  // Atualizar a lista de leads
+                                  queryClient.invalidateQueries({ queryKey: ['/api/leads'] });
+                                  toast({
+                                    title: "Estágio atualizado",
+                                    description: "O estágio do lead foi atualizado com sucesso.",
+                                  });
+                                })
+                                .catch((error) => {
+                                  console.error("Erro ao atualizar estágio:", error);
+                                  toast({
+                                    title: "Erro ao atualizar estágio",
+                                    description: "Não foi possível atualizar o estágio. Tente novamente.",
+                                    variant: "destructive",
+                                  });
                                 });
-                              });
-                          }}
-                        >
-                          {stage.name}
-                        </div>
-                      ))
-                    }
-                  </div>
+                            }}
+                          >
+                            {stage.name}
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()
                 ) : (
                   // Fallback para o sistema anterior se não houver estágios definidos
                   <div className="grid grid-cols-4 gap-0">
@@ -794,11 +788,13 @@ export default function CRM() {
                             <SelectValue placeholder={(lead.funnelId || (funnels?.length > 0)) ? "Selecione um estágio" : "Selecione um funil primeiro"} />
                           </SelectTrigger>
                           <SelectContent>
-                            {stages?.filter(stage => stage.funnelId === (lead.funnelId || funnels?.find(f => f.isDefault)?.id || funnels?.[0]?.id)).map((stage) => (
-                              <SelectItem key={stage.id} value={String(stage.id)}>
-                                {stage.name}
-                              </SelectItem>
-                            ))}
+                            {stages?.filter(stage => stage.funnelId === (lead.funnelId || funnels?.find(f => f.isDefault)?.id || funnels?.[0]?.id))
+                              .sort((a, b) => a.position - b.position)
+                              .map((stage) => (
+                                <SelectItem key={stage.id} value={String(stage.id)}>
+                                  {stage.name}
+                                </SelectItem>
+                              ))}
                           </SelectContent>
                         </Select>
                       </div>
