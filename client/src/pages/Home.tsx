@@ -301,7 +301,10 @@ export default function Home() {
                   >
                     {featuredProperties.map((property) => (
                       <div key={property.id} className="carousel-item flex-shrink-0 w-full sm:w-1/2 md:w-1/3 lg:w-1/4 px-2">
-                        <div className="h-full bg-white rounded-lg border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-lg">
+                        <div 
+                          className="h-full bg-white rounded-lg border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-lg cursor-pointer"
+                          onClick={() => openPropertyModal(property.id)}
+                        >
                           {/* Property Image */}
                           <div className="h-48 bg-gray-200 relative">
                             {getFeaturedImage(property) ? (
