@@ -354,9 +354,9 @@ export default function Home() {
               
               {/* Primeiro Card */}
               {config?.qualityCard1Enabled !== false && (
-                <div className="rounded-lg p-6 shadow-lg text-white" style={{ backgroundColor: config?.primaryColor || '#001219' }}>
-                  <h3 className="text-xl font-semibold mb-3">{config?.qualityCard1Title || 'Os melhores imóveis'}</h3>
-                  <p className="text-gray-300 text-sm leading-relaxed">
+                <div className="rounded-lg p-6 shadow-lg bg-white border border-gray-200">
+                  <h3 className="text-xl font-semibold mb-3" style={{ color: '#000000' }}>{config?.qualityCard1Title || 'Os melhores imóveis'}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#343435' }}>
                     {config?.qualityCard1Text || 'Escolha entre apartamentos, casas, salas, ... Considere uma visita com um dos nossos corretores'}
                   </p>
                 </div>
@@ -364,9 +364,9 @@ export default function Home() {
               
               {/* Segundo Card */}
               {config?.qualityCard2Enabled !== false && (
-                <div className="rounded-lg p-6 shadow-lg text-white" style={{ backgroundColor: config?.primaryColor || '#001219' }}>
-                  <h3 className="text-xl font-semibold mb-3">{config?.qualityCard2Title || 'Vamos acompanhar você'}</h3>
-                  <p className="text-gray-300 text-sm leading-relaxed">
+                <div className="rounded-lg p-6 shadow-lg bg-white border border-gray-200">
+                  <h3 className="text-xl font-semibold mb-3" style={{ color: '#000000' }}>{config?.qualityCard2Title || 'Vamos acompanhar você'}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#343435' }}>
                     {config?.qualityCard2Text || 'Oferecemos a você a melhor consultoria na escolha do seu imóvel, desde a escolha da localização, tipo e características'}
                   </p>
                 </div>
@@ -374,9 +374,9 @@ export default function Home() {
               
               {/* Terceiro Card */}
               {config?.qualityCard3Enabled !== false && (
-                <div className="rounded-lg p-6 shadow-lg text-white" style={{ backgroundColor: config?.primaryColor || '#001219' }}>
-                  <h3 className="text-xl font-semibold mb-3">{config?.qualityCard3Title || 'Sempre a melhor condição'}</h3>
-                  <p className="text-gray-300 text-sm leading-relaxed">
+                <div className="rounded-lg p-6 shadow-lg bg-white border border-gray-200">
+                  <h3 className="text-xl font-semibold mb-3" style={{ color: '#000000' }}>{config?.qualityCard3Title || 'Sempre a melhor condição'}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#343435' }}>
                     {config?.qualityCard3Text || 'Nossa equipe irá buscar a melhor condição de fechamento, inclusive oferecendo consultoria no financiamento'}
                   </p>
                 </div>
@@ -390,9 +390,9 @@ export default function Home() {
                 {/* Cards do carrossel */}
                 {config?.qualityCard1Enabled !== false && (
                   <div className="snap-center flex-shrink-0 w-full px-1">
-                    <div className="rounded-lg p-6 shadow-lg text-white" style={{ backgroundColor: config?.primaryColor || '#001219' }}>
-                      <h3 className="text-xl font-semibold mb-3">{config?.qualityCard1Title || 'Os melhores imóveis'}</h3>
-                      <p className="text-gray-300 text-sm leading-relaxed">
+                    <div className="rounded-lg p-6 shadow-lg bg-white border border-gray-200">
+                      <h3 className="text-xl font-semibold mb-3" style={{ color: '#000000' }}>{config?.qualityCard1Title || 'Os melhores imóveis'}</h3>
+                      <p className="text-sm leading-relaxed" style={{ color: '#343435' }}>
                         {config?.qualityCard1Text || 'Escolha entre apartamentos, casas, salas, ... Considere uma visita com um dos nossos corretores'}
                       </p>
                     </div>
@@ -401,9 +401,9 @@ export default function Home() {
                 
                 {config?.qualityCard2Enabled !== false && (
                   <div className="snap-center flex-shrink-0 w-full px-1">
-                    <div className="rounded-lg p-6 shadow-lg text-white" style={{ backgroundColor: config?.primaryColor || '#001219' }}>
-                      <h3 className="text-xl font-semibold mb-3">{config?.qualityCard2Title || 'Vamos acompanhar você'}</h3>
-                      <p className="text-gray-300 text-sm leading-relaxed">
+                    <div className="rounded-lg p-6 shadow-lg bg-white border border-gray-200">
+                      <h3 className="text-xl font-semibold mb-3" style={{ color: '#000000' }}>{config?.qualityCard2Title || 'Vamos acompanhar você'}</h3>
+                      <p className="text-sm leading-relaxed" style={{ color: '#343435' }}>
                         {config?.qualityCard2Text || 'Oferecemos a você a melhor consultoria na escolha do seu imóvel, desde a escolha da localização, tipo e características'}
                       </p>
                     </div>
@@ -412,9 +412,9 @@ export default function Home() {
                 
                 {config?.qualityCard3Enabled !== false && (
                   <div className="snap-center flex-shrink-0 w-full px-1">
-                    <div className="rounded-lg p-6 shadow-lg text-white" style={{ backgroundColor: config?.primaryColor || '#001219' }}>
-                      <h3 className="text-xl font-semibold mb-3">{config?.qualityCard3Title || 'Sempre a melhor condição'}</h3>
-                      <p className="text-gray-300 text-sm leading-relaxed">
+                    <div className="rounded-lg p-6 shadow-lg bg-white border border-gray-200">
+                      <h3 className="text-xl font-semibold mb-3" style={{ color: '#000000' }}>{config?.qualityCard3Title || 'Sempre a melhor condição'}</h3>
+                      <p className="text-sm leading-relaxed" style={{ color: '#343435' }}>
                         {config?.qualityCard3Text || 'Nossa equipe irá buscar a melhor condição de fechamento, inclusive oferecendo consultoria no financiamento'}
                       </p>
                     </div>
