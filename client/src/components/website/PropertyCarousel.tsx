@@ -165,8 +165,8 @@ const PropertyCarousel: React.FC<PropertyCarouselProps> = ({
         />
       )}
       
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold" style={{ color: '#000000' }}>{title}</h2>
+      <div className="flex justify-between items-center mb-12">
+        <h2 className="text-3xl font-bold text-left" style={{ color: '#000000' }}>{title}</h2>
         
         <div className="flex gap-2">
           <button
