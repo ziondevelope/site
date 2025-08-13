@@ -75,19 +75,16 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
             href="/admin" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="hidden md:flex items-center justify-center h-11 px-6 rounded-full shadow-sm relative overflow-hidden group"
+            className="hidden md:flex items-center justify-center h-11 px-6 rounded-full shadow-sm relative overflow-hidden group border-2"
             style={{ 
-              backgroundColor: isPropertiesPage 
-                ? (config?.primaryColor ? `${config.primaryColor}30` : 'rgba(21, 97, 109, 0.2)') 
-                : 'rgba(255, 255, 255, 0.9)'
+              backgroundColor: 'transparent',
+              borderColor: '#000000'
             }}
           >
             <span 
               className="relative z-10 text-sm font-medium"
               style={{ 
-                color: isPropertiesPage 
-                  ? (config?.primaryColor || 'var(--primary)') 
-                  : 'white'
+                color: '#000000'
               }}
             >
               Área do Corretor
@@ -106,19 +103,14 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
               <button 
                 className="hidden md:flex items-center justify-center w-11 h-11 rounded-full shadow-sm relative overflow-hidden group"
                 style={{ 
-                  backgroundColor: isPropertiesPage 
-                    ? (config?.primaryColor ? `${config.primaryColor}30` : 'rgba(21, 97, 109, 0.2)') 
-                    : 'rgba(255, 255, 255, 0.9)'
+                  backgroundColor: 'rgba(255, 255, 255, 0.9)'
                 }}
               >
                 <div className="relative z-10 flex items-center justify-center w-6 h-6">
                   <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path 
                       d="M1 1H19M1 7H13M1 13H19" 
-                      stroke={isPropertiesPage 
-                        ? (config?.primaryColor || 'var(--primary)') 
-                        : 'white'
-                      } 
+                      stroke={config?.primaryColor || 'var(--primary)'} 
                       strokeWidth="2" 
                       strokeLinecap="round"
                     />
@@ -217,19 +209,14 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
               <button 
                 className="md:hidden flex items-center justify-center w-10 h-10 rounded-full shadow-sm relative overflow-hidden group"
                 style={{ 
-                  backgroundColor: isPropertiesPage 
-                    ? (config?.primaryColor ? `${config.primaryColor}30` : 'rgba(21, 97, 109, 0.2)') 
-                    : 'rgba(255, 255, 255, 0.9)'
+                  backgroundColor: 'rgba(255, 255, 255, 0.9)'
                 }}
               >
                 <div className="relative z-10 flex items-center justify-center w-6 h-6">
                   <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path 
                       d="M1 1H19M1 7H13M1 13H19" 
-                      stroke={isPropertiesPage 
-                        ? (config?.primaryColor || 'var(--primary)') 
-                        : 'white'
-                      } 
+                      stroke={config?.primaryColor || 'var(--primary)'} 
                       strokeWidth="2" 
                       strokeLinecap="round"
                     />
