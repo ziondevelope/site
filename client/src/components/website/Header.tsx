@@ -75,7 +75,7 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
             href="/admin" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="hidden md:flex items-center justify-center h-11 px-6 rounded-full shadow-sm relative overflow-hidden group border-2"
+            className="hidden md:flex items-center justify-center h-11 px-6 rounded-full shadow-sm relative overflow-hidden group border"
             style={{ 
               backgroundColor: 'transparent',
               borderColor: '#000000'
