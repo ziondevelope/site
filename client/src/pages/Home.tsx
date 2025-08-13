@@ -176,7 +176,7 @@ export default function Home() {
       {/* Hero Section */}
       <section 
         id="home" 
-        className="pt-36 pb-32 md:pb-48 text-white relative overflow-hidden"
+        className="pt-20 pb-32 md:pb-48 text-white relative overflow-hidden"
         style={{
           background: !config?.bannerBackground 
             ? (config?.primaryColor 
