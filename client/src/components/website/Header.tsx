@@ -78,8 +78,8 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
             className="hidden md:flex items-center justify-center h-11 px-6 rounded-full shadow-sm relative overflow-hidden group"
             style={{ 
               backgroundColor: isPropertiesPage 
-                ? (config?.primaryColor ? `${config.primaryColor}15` : 'rgba(21, 97, 109, 0.08)') 
-                : 'rgba(255, 255, 255, 0.15)'
+                ? (config?.primaryColor ? `${config.primaryColor}30` : 'rgba(21, 97, 109, 0.2)') 
+                : 'rgba(255, 255, 255, 0.9)'
             }}
           >
             <span 
@@ -107,8 +107,8 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
                 className="hidden md:flex items-center justify-center w-11 h-11 rounded-full shadow-sm relative overflow-hidden group"
                 style={{ 
                   backgroundColor: isPropertiesPage 
-                    ? (config?.primaryColor ? `${config.primaryColor}15` : 'rgba(21, 97, 109, 0.08)') 
-                    : 'rgba(255, 255, 255, 0.15)'
+                    ? (config?.primaryColor ? `${config.primaryColor}30` : 'rgba(21, 97, 109, 0.2)') 
+                    : 'rgba(255, 255, 255, 0.9)'
                 }}
               >
                 <div className="relative z-10 flex items-center justify-center w-6 h-6">
@@ -218,8 +218,8 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
                 className="md:hidden flex items-center justify-center w-10 h-10 rounded-full shadow-sm relative overflow-hidden group"
                 style={{ 
                   backgroundColor: isPropertiesPage 
-                    ? (config?.primaryColor ? `${config.primaryColor}15` : 'rgba(21, 97, 109, 0.08)') 
-                    : 'rgba(255, 255, 255, 0.15)'
+                    ? (config?.primaryColor ? `${config.primaryColor}30` : 'rgba(21, 97, 109, 0.2)') 
+                    : 'rgba(255, 255, 255, 0.9)'
                 }}
               >
                 <div className="relative z-10 flex items-center justify-center w-6 h-6">
