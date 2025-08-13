@@ -206,7 +206,7 @@ const PropertyCarousel: React.FC<PropertyCarouselProps> = ({
             className="min-w-full md:min-w-[25%] w-full md:w-1/4 flex-shrink-0 snap-center px-1 md:px-2"
           >
             <div 
-              className="property-card h-full bg-white rounded-lg border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-lg hover:bg-white cursor-pointer relative"
+              className="property-card h-full bg-white rounded-lg border border-gray-200 overflow-hidden transition-all duration-300 cursor-pointer relative"
               onClick={() => openPropertyDetails(property.id)}>
               {/* Property Image */}
               <div className="property-image-container h-48 relative overflow-hidden">
@@ -226,13 +226,13 @@ const PropertyCarousel: React.FC<PropertyCarouselProps> = ({
               
               {/* Property Details */}
               <div className="p-5">
-                <h3 className="text-lg font-semibold mb-2 truncate">{property.title || 'Imóvel sem título'}</h3>
-                <p className="text-gray-600 text-sm mb-3 truncate">{property.neighborhood || property.city || property.address || 'Localização não informada'}</p>
+                <h3 className="text-lg font-semibold mb-2 truncate" style={{ color: '#000000' }}>{property.title || 'Imóvel sem título'}</h3>
+                <p className="text-sm mb-3 truncate" style={{ color: '#343435' }}>{property.neighborhood || property.city || property.address || 'Localização não informada'}</p>
                 
                 {/* Property Price */}
-                <div className="text-lg font-bold mb-3" style={{ color: bgColor }}>
+                <div className="text-lg font-bold mb-3" style={{ color: '#000000' }}>
                   {formatPrice(property.price)}
-                  {property.purpose === 'rent' && <span className="text-sm text-gray-600 font-normal">/mês</span>}
+                  {property.purpose === 'rent' && <span className="text-sm font-normal" style={{ color: '#343435' }}>/mês</span>}
                 </div>
                 
                 {/* Property Features */}

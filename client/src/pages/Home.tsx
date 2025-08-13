@@ -473,7 +473,7 @@ export default function Home() {
                   .map((property) => (
                     <div key={property.id}>
                       <div 
-                        className="property-card h-full bg-white rounded-lg border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-lg hover:bg-white cursor-pointer relative"
+                        className="property-card h-full bg-white rounded-lg border border-gray-200 overflow-hidden transition-all duration-300 cursor-pointer relative"
                         onClick={() => openPropertyModal(property.id)}
                       >
                         {/* Property Image */}
@@ -490,21 +490,21 @@ export default function Home() {
                           {/* Botão Ver Detalhes que aparece no hover */}
                           <div className="eye-icon absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300">
                             <div className="rounded-md bg-white/90 px-4 py-2 backdrop-blur-sm flex items-center gap-2">
-                              <i className="fas fa-eye text-sm" style={{ color: config?.primaryColor || 'var(--primary)' }}></i>
-                              <span className="text-sm font-medium" style={{ color: config?.primaryColor || 'var(--primary)' }}>Ver Detalhes</span>
+                              <i className="fas fa-eye text-sm" style={{ color: '#000000' }}></i>
+                              <span className="text-sm font-medium" style={{ color: '#000000' }}>Ver Detalhes</span>
                             </div>
                           </div>
                         </div>
                         
                         {/* Property Details */}
                         <div className="p-5">
-                          <h3 className="text-lg font-semibold mb-2 truncate">{property.title}</h3>
-                          <p className="text-gray-600 text-sm mb-3 truncate">{property.neighborhood}, {property.city}</p>
+                          <h3 className="text-lg font-semibold mb-2 truncate" style={{ color: '#000000' }}>{property.title}</h3>
+                          <p className="text-sm mb-3 truncate" style={{ color: '#343435' }}>{property.neighborhood}, {property.city}</p>
                           
                           {/* Property Price */}
-                          <div className="text-lg font-bold mb-3" style={{ color: config?.primaryColor || 'var(--primary)' }}>
+                          <div className="text-lg font-bold mb-3" style={{ color: '#000000' }}>
                             R$ {property.price?.toLocaleString('pt-BR')}
-                            {property.purpose === 'rent' && <span className="text-sm text-gray-600 font-normal">/mês</span>}
+                            {property.purpose === 'rent' && <span className="text-sm font-normal" style={{ color: '#343435' }}>/mês</span>}
                           </div>
                           
                           {/* Property Features */}
@@ -545,7 +545,7 @@ export default function Home() {
               <Button 
                 variant="ghost" 
                 className="inline-flex items-center text-base"
-                style={{ color: config?.primaryColor || 'var(--primary)' }}
+                style={{ color: '#000000' }}
                 asChild
               >
                 <Link href="/properties?purpose=rent">
@@ -587,7 +587,7 @@ export default function Home() {
                   .map((property) => (
                     <div key={property.id}>
                       <div 
-                        className="property-card h-full bg-white rounded-lg border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-lg hover:bg-white cursor-pointer relative"
+                        className="property-card h-full bg-white rounded-lg border border-gray-200 overflow-hidden transition-all duration-300 cursor-pointer relative"
                         onClick={() => openPropertyModal(property.id)}
                       >
                         {/* Property Image */}
@@ -604,21 +604,21 @@ export default function Home() {
                           {/* Botão Ver Detalhes que aparece no hover */}
                           <div className="eye-icon absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300">
                             <div className="rounded-md bg-white/90 px-4 py-2 backdrop-blur-sm flex items-center gap-2">
-                              <i className="fas fa-eye text-sm" style={{ color: config?.primaryColor || 'var(--primary)' }}></i>
-                              <span className="text-sm font-medium" style={{ color: config?.primaryColor || 'var(--primary)' }}>Ver Detalhes</span>
+                              <i className="fas fa-eye text-sm" style={{ color: '#000000' }}></i>
+                              <span className="text-sm font-medium" style={{ color: '#000000' }}>Ver Detalhes</span>
                             </div>
                           </div>
                         </div>
                         
                         {/* Property Details */}
                         <div className="p-5">
-                          <h3 className="text-lg font-semibold mb-2 truncate">{property.title}</h3>
-                          <p className="text-gray-600 text-sm mb-3 truncate">{property.neighborhood}, {property.city}</p>
+                          <h3 className="text-lg font-semibold mb-2 truncate" style={{ color: '#000000' }}>{property.title}</h3>
+                          <p className="text-sm mb-3 truncate" style={{ color: '#343435' }}>{property.neighborhood}, {property.city}</p>
                           
                           {/* Property Price */}
-                          <div className="text-lg font-bold mb-3" style={{ color: config?.primaryColor || 'var(--primary)' }}>
+                          <div className="text-lg font-bold mb-3" style={{ color: '#000000' }}>
                             R$ {property.price?.toLocaleString('pt-BR')}
-                            {property.purpose === 'rent' && <span className="text-sm text-gray-600 font-normal">/mês</span>}
+                            {property.purpose === 'rent' && <span className="text-sm font-normal" style={{ color: '#343435' }}>/mês</span>}
                           </div>
                           
                           {/* Property Features */}
@@ -659,7 +659,7 @@ export default function Home() {
               <Button 
                 variant="ghost" 
                 className="inline-flex items-center text-base"
-                style={{ color: config?.primaryColor || 'var(--primary)' }}
+                style={{ color: '#000000' }}
                 asChild
               >
                 <Link href="/properties?purpose=sale">
@@ -681,7 +681,7 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row items-center">
               <div className="md:w-1/2 mb-10 md:mb-0 md:pr-10">
-                <h2 className="text-3xl font-bold mb-6" style={{ color: config?.primaryColor || 'var(--primary)' }}>{config?.aboutTitle || 'Quem Somos'}</h2>
+                <h2 className="text-3xl font-bold mb-6" style={{ color: '#000000' }}>{config?.aboutTitle || 'Quem Somos'}</h2>
                 <div className="prose text-gray-600" dangerouslySetInnerHTML={{ __html: config?.aboutDescription || 'Somos uma imobiliária com anos de experiência no mercado imobiliário, oferecendo aos nossos clientes opções de compra, venda e aluguel de imóveis. Trabalhamos com profissionalismo e ética para tornar o seu sonho realidade.' }}></div>
                 
                 {/* CTA Button abaixo da descrição */}
