@@ -10,29 +10,14 @@ interface HeaderProps {
 }
 
 export default function Header({ config, isLoadingConfig }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(false);
+  // Removido estado scrolled - header não altera com scroll
   const headerRef = useRef<HTMLElement>(null);
   const [locationPath] = useLocation();
   
   // Determinamos se estamos na página de propriedades para aplicar o estilo escuro no menu
   const isPropertiesPage = locationPath === "/properties";
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      if (scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  // Removido o useEffect de scroll para evitar alterações no header durante a rolagem
 
   // Determina o estilo do header (transparente ou solido)
   const headerStyle = config?.headerStyle || 'transparent';
@@ -42,9 +27,9 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
     <header 
       ref={headerRef}
       className={`relative w-full z-50 transition-all duration-300 ${
-        scrolled || useSolidHeader 
+        useSolidHeader 
           ? 'bg-white shadow-lg py-2' 
-          : 'bg-transparent py-6'
+          : 'bg-transparent py-4'
       }`}
     >
       <div className="container mx-auto px-4 flex justify-between items-center">
@@ -52,10 +37,10 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
           {/* Logo à esquerda */}
           <div className="flex items-center mr-8">
             {isLoadingConfig ? (
-              // Placeholder durante o carregamento - mantém o mesmo tamanho
-              <div className={`${scrolled ? 'h-16 w-36' : 'h-20 w-48'} bg-gray-100 rounded animate-pulse transition-all duration-300`}></div>
+              // Placeholder durante o carregamento - tamanho reduzido
+              <div className="h-12 w-32 bg-gray-100 rounded animate-pulse transition-all duration-300"></div>
             ) : config?.logo ? (
-              <NavigationLink href="/" className={`${scrolled ? 'h-16 min-w-[140px]' : 'h-20 min-w-[180px]'} transition-all duration-300 cursor-pointer`}>
+              <NavigationLink href="/" className="h-12 min-w-[120px] transition-all duration-300 cursor-pointer">
                 <img 
                   src={config.logo} 
                   alt="Logo da Imobiliária" 
@@ -72,10 +57,10 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
               </NavigationLink>
             ) : (
               <NavigationLink href="/" className="flex items-center cursor-pointer">
-                <div className={`${isPropertiesPage || scrolled ? 'h-8 w-8' : 'h-10 w-10'} rounded bg-primary flex items-center justify-center text-white transition-all duration-300`}>
+                <div className={`${isPropertiesPage ? 'h-8 w-8' : 'h-10 w-10'} rounded bg-primary flex items-center justify-center text-white transition-all duration-300`}>
                   <i className="fas fa-home text-xl"></i>
                 </div>
-                <h1 className={`${isPropertiesPage || scrolled ? 'text-xl' : 'text-2xl'} font-bold ${isPropertiesPage || scrolled ? 'text-gray-800' : 'text-white'} ml-3 transition-all duration-300`}>Imobiliária</h1>
+                <h1 className={`${isPropertiesPage ? 'text-xl' : 'text-2xl'} font-bold ${isPropertiesPage ? 'text-gray-800' : 'text-white'} ml-3 transition-all duration-300`}>Imobiliária</h1>
               </NavigationLink>
             )}
           </div>
@@ -92,7 +77,7 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
             rel="noopener noreferrer"
             className="hidden md:flex items-center justify-center h-11 px-6 rounded-full shadow-sm relative overflow-hidden group"
             style={{ 
-              backgroundColor: isPropertiesPage || scrolled 
+              backgroundColor: isPropertiesPage 
                 ? (config?.primaryColor ? `${config.primaryColor}15` : 'rgba(21, 97, 109, 0.08)') 
                 : 'rgba(255, 255, 255, 0.15)'
             }}
@@ -100,7 +85,7 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
             <span 
               className="relative z-10 text-sm font-medium"
               style={{ 
-                color: isPropertiesPage || scrolled 
+                color: isPropertiesPage 
                   ? (config?.primaryColor || 'var(--primary)') 
                   : 'white'
               }}
@@ -121,7 +106,7 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
               <button 
                 className="hidden md:flex items-center justify-center w-11 h-11 rounded-full shadow-sm relative overflow-hidden group"
                 style={{ 
-                  backgroundColor: isPropertiesPage || scrolled 
+                  backgroundColor: isPropertiesPage 
                     ? (config?.primaryColor ? `${config.primaryColor}15` : 'rgba(21, 97, 109, 0.08)') 
                     : 'rgba(255, 255, 255, 0.15)'
                 }}
@@ -130,7 +115,7 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
                   <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path 
                       d="M1 1H19M1 7H13M1 13H19" 
-                      stroke={isPropertiesPage || scrolled 
+                      stroke={isPropertiesPage 
                         ? (config?.primaryColor || 'var(--primary)') 
                         : 'white'
                       } 
@@ -232,7 +217,7 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
               <button 
                 className="md:hidden flex items-center justify-center w-10 h-10 rounded-full shadow-sm relative overflow-hidden group"
                 style={{ 
-                  backgroundColor: isPropertiesPage || scrolled 
+                  backgroundColor: isPropertiesPage 
                     ? (config?.primaryColor ? `${config.primaryColor}15` : 'rgba(21, 97, 109, 0.08)') 
                     : 'rgba(255, 255, 255, 0.15)'
                 }}
@@ -241,7 +226,7 @@ export default function Header({ config, isLoadingConfig }: HeaderProps) {
                   <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path 
                       d="M1 1H19M1 7H13M1 13H19" 
-                      stroke={isPropertiesPage || scrolled 
+                      stroke={isPropertiesPage 
                         ? (config?.primaryColor || 'var(--primary)') 
                         : 'white'
                       } 
